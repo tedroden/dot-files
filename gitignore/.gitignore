@@ -3,7 +3,7 @@ auto-save-list
 \#*
 .\#*
 *.elc
-abbrev_defs 
+abbrev_defs
 custom.el
 personal.el
 elpa
@@ -15,3 +15,4 @@ venv
 .coverage
 node_modules
 .claude
+synapse.logs
