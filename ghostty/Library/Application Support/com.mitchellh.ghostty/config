@@ -45,7 +45,7 @@ keybind = cmd+backspace=text:\x17
 
 macos-option-as-alt = true
 
-theme = ayu
+theme = Gruvbox Material
 background-opacity = 0.95
 
 
