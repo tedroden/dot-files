@@ -8,9 +8,9 @@ if status is-interactive
     fish_add_path $HOME/code/filament/devscripts/cli/bin
     fish_add_path $HOME/.cargo/bin
 
-    # Editor — emacsclient with fallback
-    set -gx EDITOR $HOME/.local/bin/editor
-    set -gx VISUAL $HOME/.local/bin/editor
+    # Editor — terminal emacs directly (avoids hangs with emacsclient)
+    set -gx EDITOR "emacs -nw"
+    set -gx VISUAL "emacs -nw"
 
     # Emacs aliases
     alias emacs="emacs -nw"
