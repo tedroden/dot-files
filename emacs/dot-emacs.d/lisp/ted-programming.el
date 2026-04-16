@@ -34,9 +34,9 @@
   :custom
   (lsp-pyright-langserver-command "basedpyright")
   :hook
-  (python-mode . (lambda ()
-                   (require 'lsp-pyright)
-                   (lsp-deferred))))
+  ((python-mode python-ts-mode) . (lambda ()
+                                    (require 'lsp-pyright)
+                                    (lsp-deferred))))
 
 (use-package lsp-ui
   :custom
