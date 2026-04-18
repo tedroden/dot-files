@@ -41,13 +41,19 @@
 (setq warning-minimum-level :error)
 (setq warning-minimum-log-level :warning)
 
-;; Setup PATH from shell on Mac (skip in terminal/batch mode for speed)
-(when (and (memq window-system '(mac ns))
+;; Setup PATH from shell on Mac (skip in batch mode for speed)
+(when (and (eq system-type 'darwin)
            (not noninteractive))
   (use-package exec-path-from-shell
     :ensure t
     :config
     (exec-path-from-shell-initialize)))
+
+;; Ensure pyenv shims are on exec-path (for basedpyright-langserver, ruff, etc.)
+(let ((pyenv-shims (expand-file-name "~/.pyenv/shims")))
+  (when (file-directory-p pyenv-shims)
+    (add-to-list 'exec-path pyenv-shims)
+    (setenv "PATH" (concat pyenv-shims path-separator (getenv "PATH")))))
 
 ;; Add lisp/ to load-path
 (add-to-list 'load-path (expand-file-name "lisp" user-emacs-directory))
@@ -96,9 +102,23 @@
 
 (create-config-commands ted/config-files "C-c c")
 
-;; Restore GC threshold after startup to avoid excess memory usage
+;; Track and log startup time, then restore GC threshold
 (add-hook 'emacs-startup-hook
-          (lambda () (setq gc-cons-threshold 800000)))
+          (lambda ()
+            (let* ((elapsed (float-time (time-subtract after-init-time before-init-time)))
+                   (log-file (expand-file-name "startup-log.csv" user-emacs-directory)))
+              (message "Startup: %.2fs" elapsed)
+              ;; Append to CSV log (silently)
+              (let ((inhibit-message t))
+                (unless (file-exists-p log-file)
+                  (write-region "timestamp,seconds,emacs_version\n" nil log-file))
+                (write-region
+                 (format "%s,%.3f,%s\n"
+                         (format-time-string "%Y-%m-%d %H:%M:%S")
+                         elapsed
+                         emacs-version)
+                 nil log-file 'append)))
+            (setq gc-cons-threshold 800000)))
 
 (provide 'init)
 ;;; init.el ends here

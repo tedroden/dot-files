@@ -15,11 +15,16 @@
   (add-to-list 'default-frame-alist '(ns-transparent-titlebar . t))
   (add-to-list 'default-frame-alist '(ns-appearance . dark)))
 
-;; Theme
-(use-package ayu-theme
+;; ;; Theme
+;; (use-package ayu-theme
+;;   :ensure t
+;;   :config
+;;   (load-theme 'ayu-dark t))
+
+(use-package ef-themes
   :ensure t
   :config
-  (load-theme 'ayu-dark t))
+  (load-theme 'ef-elea-dark t))
 
 ;; GUI-only settings
 (when (display-graphic-p)

@@ -16,3 +16,4 @@ venv
 node_modules
 .claude
 synapse.logs
+.worktrees
