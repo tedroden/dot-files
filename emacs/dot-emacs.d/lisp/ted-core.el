@@ -82,6 +82,24 @@
   (interactive)
   (insert (format-time-string "%I:%M%p")))
 
+(defun ted/copy-file-and-line ()
+  "Copy the current buffer's file path and line number to the clipboard as file:line."
+  (interactive)
+  (if-let ((file (buffer-file-name)))
+      (let ((ref (format "%s:%d" file (line-number-at-pos))))
+        (kill-new ref)
+        (message "Copied: %s" ref))
+    (user-error "Buffer is not visiting a file")))
+
+(defun ted/push-kill-to-mac-clipboard ()
+  "Push the top of the kill ring to the macOS clipboard."
+  (interactive)
+  (let ((text (current-kill 0 t)))
+    (with-temp-buffer
+      (insert text)
+      (shell-command-on-region (point-min) (point-max) "pbcopy"))
+    (message "Copied to macOS clipboard")))
+
 ;;; Global keybindings
 
 (global-set-key (kbd "C-c |") 'split-window-right)
@@ -95,6 +113,8 @@
 (global-set-key (kbd "C-w") 'ted/kill-region-or-backward-word)
 (global-set-key (kbd "C-c D") 'ted/insert-date)
 (global-set-key (kbd "C-c T") 'ted/insert-time)
+(global-set-key (kbd "C-c F") 'ted/copy-file-and-line)
+(global-set-key (kbd "C-c M-w") 'ted/push-kill-to-mac-clipboard)
 
 (provide 'ted-core)
 ;;; ted-core.el ends here
