@@ -43,6 +43,10 @@ keybind = cmd+z=text:\x1bz
 # Turn command backspace into control-w
 keybind = cmd+backspace=text:\x17
 
+# Remap fullscreen: unbind default cmd+enter, use cmd+shift+enter instead
+keybind = cmd+enter=unbind
+keybind = cmd+shift+enter=toggle_fullscreen
+
 macos-option-as-alt = true
 
 theme = Gruvbox Material
