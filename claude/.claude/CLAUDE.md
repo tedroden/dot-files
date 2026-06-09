@@ -1,0 +1,3 @@
+- Never `git push`. Let me push manually.
+- Create a new branch before making changes when the repo is clean.
+- When in `.claude/worktrees/`, use that path for all reads/edits.
