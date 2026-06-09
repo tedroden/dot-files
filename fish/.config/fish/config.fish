@@ -6,6 +6,7 @@ if status is-interactive
     fish_add_path $HOME/code/mem
     fish_add_path $HOME/code/filament/devscripts/cli/bin
     fish_add_path $HOME/.cargo/bin
+    fish_add_path $HOME/code/fancyhands/google-cloud-sdk/bin
 
     # Editor — terminal emacs directly (avoids hangs with emacsclient)
     set -gx EDITOR "emacs -nw"
@@ -54,5 +55,10 @@ if status is-interactive
 
     # bun
     set -gx BUN_INSTALL "$HOME/.bun"
+
+    # cmd+p (sent as Alt-p by Ghostty) → previous command, no " &| less" pager
+    function fish_user_key_bindings
+        bind \ep up-or-search
+    end
 
 end
