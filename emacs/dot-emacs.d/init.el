@@ -18,13 +18,14 @@
 (require 'package)
 (setq package-archives
       '(("elpa" . "https://elpa.gnu.org/packages/")
-        ("elpa-devel" . "https://elpa.gnu.org/devel/")
         ("nongnu" . "https://elpa.nongnu.org/nongnu/")
         ("melpa" . "https://melpa.org/packages/")))
 
+;; No elpa-devel: its dev snapshots of built-in libraries (seq, map, eldoc,
+;; transient, org, tramp, ...) shadow the copies shipped with Emacs, which
+;; slows package activation and often leaves an older version active.
 (setq package-archive-priorities
-      '(("elpa-devel" . 4)
-        ("melpa" . 3)
+      '(("melpa" . 3)
         ("elpa" . 2)
         ("nongnu" . 1)))
 
@@ -41,9 +42,12 @@
 (setq warning-minimum-level :error)
 (setq warning-minimum-log-level :warning)
 
-;; Setup PATH from shell on Mac (skip in batch mode for speed)
+;; Setup PATH from shell on Mac. Only needed for GUI frames launched outside a
+;; shell (Finder/Dock); a terminal Emacs already inherits the environment, and
+;; spawning a login shell costs ~1.4s. Skipped in batch mode too.
 (when (and (eq system-type 'darwin)
-           (not noninteractive))
+           (not noninteractive)
+           (memq window-system '(mac ns x)))
   (use-package exec-path-from-shell
     :ensure t
     :config

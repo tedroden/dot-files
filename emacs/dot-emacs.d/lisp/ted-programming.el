@@ -31,6 +31,7 @@
 
 (use-package lsp-pyright
   :ensure t
+  :defer t  ; the hook lambda below can't be autoloaded, so defer explicitly
   :custom
   (lsp-pyright-langserver-command "basedpyright")
   :hook
@@ -39,6 +40,7 @@
                                     (lsp-deferred))))
 
 (use-package lsp-ui
+  :after lsp-mode
   :custom
   (lsp-ui-sideline-enable t)
   (lsp-ui-doc-enable t)
@@ -70,7 +72,8 @@
 ;;; Language modes
 
 (use-package typescript-ts-mode
-  :ensure t)
+  :ensure nil  ; built in
+  :defer t)
 
 (use-package python
   :mode ("\\.py\\'" . python-ts-mode)
