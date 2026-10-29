@@ -49,7 +49,7 @@ keybind = cmd+shift+enter=toggle_fullscreen
 
 macos-option-as-alt = true
 
-theme = Gruvbox Material
+theme = Gruvbox Dark Hard
 background-opacity = 0.95
 
 

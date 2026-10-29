@@ -1,6 +1,15 @@
 # shellcheck shell=bash
 # -*- mode: sh -*-
 
+# Enable Powerlevel10k instant prompt. Should stay close to the top of ~/.zshrc.
+# Initialization code that may require console input (password prompts, [y/n]
+# confirmations, etc.) must go above this block; everything else may go below.
+if [[ -r "${XDG_CACHE_HOME:-$HOME/.cache}/p10k-instant-prompt-${(%):-%n}.zsh" ]]; then
+  source "${XDG_CACHE_HOME:-$HOME/.cache}/p10k-instant-prompt-${(%):-%n}.zsh"
+fi
+
+
+
 # This uses oh-my-zsh, mostly for the built in completions and themes.
 #
 # Goals:
@@ -14,7 +23,8 @@ ZSH="$HOME/.oh-my-zsh"
 
 # ZSH_THEME="kphoen"
 # shellcheck disable=SC2034
-ZSH_THEME="agnoster"
+# ZSH_THEME="agnoster"
+ZSH_THEME="powerlevel10k/powerlevel10k"
 # ZSH_THEME="miloshadzic"
 # Set list of themes to pick from when loading at random
 # Setting this variable when ZSH_THEME=random will cause zsh to load
@@ -22,6 +32,8 @@ ZSH_THEME="agnoster"
 # If set to an empty array, this variable will have no effect.
 # shellcheck disable=SC2034
 ZSH_THEME_RANDOM_CANDIDATES=()
+
+ZSH_AUTOSUGGEST_STRATEGY=(history completion)
 
 # Case-sensitive completion.
 # shellcheck disable=SC2034
@@ -41,7 +53,7 @@ zstyle ':omz:*' aliases no
 COMPLETION_WAITING_DOTS="true"
 
 # shellcheck disable=SC2034
-plugins=(gnu-utils docker colored-man-pages gh aws docker history-substring-search H-S-MW nvm)
+plugins=(gnu-utils docker colored-man-pages gh aws docker history-substring-search H-S-MW nvm zsh-autosuggestions)
 
 zstyle ":history-search-multi-word" page-size "8"
 
@@ -127,3 +139,6 @@ export PATH="/Users/tedroden/code/filament/devscripts/cli/bin:$PATH"
 # bun
 export BUN_INSTALL="$HOME/.bun"
 export PATH="$BUN_INSTALL/bin:$PATH"
+
+# To customize prompt, run `p10k configure` or edit ~/.p10k.zsh.
+[[ ! -f ~/.p10k.zsh ]] || source ~/.p10k.zsh

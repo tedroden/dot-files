@@ -19,7 +19,7 @@ if status is-interactive
     alias emacs-daemon="emacs --daemon"
 
     # ls
-    alias ls="ls -G"
+    alias ls="ls --color"
     alias l="ls -lah"
 
     # Docker

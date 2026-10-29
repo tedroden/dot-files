@@ -85,8 +85,21 @@
 (defun ted/copy-file-and-line ()
   "Copy the current buffer's file path and line number to the clipboard as file:line."
   (interactive)
-  (if-let ((file (buffer-file-name)))
+  (if-let* ((file (buffer-file-name)))
       (let ((ref (format "%s:%d" file (line-number-at-pos))))
+        (kill-new ref)
+        (message "Copied: %s" ref))
+    (user-error "Buffer is not visiting a file")))
+
+(defun ted/copy-project-file-and-line ()
+  "Copy the buffer's file path and line number relative to the projectile project.
+Falls back to the absolute path when not inside a project."
+  (interactive)
+  (if-let* ((file (buffer-file-name)))
+      (let* ((root (and (fboundp 'projectile-project-root)
+                        (projectile-project-root)))
+             (path (if root (file-relative-name file root) file))
+             (ref (format "%s:%d" path (line-number-at-pos))))
         (kill-new ref)
         (message "Copied: %s" ref))
     (user-error "Buffer is not visiting a file")))
@@ -114,6 +127,7 @@
 (global-set-key (kbd "C-c D") 'ted/insert-date)
 (global-set-key (kbd "C-c T") 'ted/insert-time)
 (global-set-key (kbd "C-c F") 'ted/copy-file-and-line)
+(global-set-key (kbd "C-c f") 'ted/copy-project-file-and-line)
 (global-set-key (kbd "C-c M-w") 'ted/push-kill-to-mac-clipboard)
 
 (provide 'ted-core)
