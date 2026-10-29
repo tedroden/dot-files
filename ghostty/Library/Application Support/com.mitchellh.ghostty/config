@@ -21,6 +21,7 @@ keybind = cmd+n=text:\x1bn
 keybind = cmd+o=text:\x1bo
 keybind = cmd+p=text:\x1bp
 keybind = cmd+q=text:\x1bq
+keybind = cmd+r=text:\x1br
 keybind = cmd+s=text:\x1bs
 keybind = cmd+t=text:\x1bt
 keybind = cmd+u=text:\x1bu
@@ -40,6 +41,23 @@ keybind = cmd+x=text:\x1bx
 keybind = cmd+y=text:\x1by
 keybind = cmd+z=text:\x1bz
 
+# Punctuation. These override ghostty defaults:
+#   cmd+[ / cmd+]        -> goto_split previous/next
+#   cmd+shift+[ / ]      -> previous_tab / next_tab
+# Note: ESC [ is also the CSI prefix, so M-[ is ambiguous in some TUIs.
+keybind = cmd+bracket_left=text:\x1b[
+keybind = cmd+bracket_right=text:\x1b]
+keybind = cmd+shift+bracket_left=text:\x1b{
+keybind = cmd+shift+bracket_right=text:\x1b}
+
+keybind = cmd+semicolon=esc:;
+keybind = cmd+quote=esc:' # ' (just a quote, extra quote to help emacs parsing)
+keybind = cmd+comma=esc:,
+keybind = cmd+period=esc:.
+keybind = cmd+slash=esc:/
+keybind = cmd+backslash=esc:\
+keybind = cmd+backquote=esc:`
+
 # Turn command backspace into control-w
 keybind = cmd+backspace=text:\x17
 
@@ -49,8 +67,5 @@ keybind = cmd+shift+enter=toggle_fullscreen
 
 macos-option-as-alt = true
 
-theme = Gruvbox Dark Hard
-background-opacity = 0.95
-
-
-
+theme = Catppuccin Mocha
+background-opacity = 1
