@@ -4,6 +4,7 @@
 # Enable Powerlevel10k instant prompt. Should stay close to the top of ~/.zshrc.
 # Initialization code that may require console input (password prompts, [y/n]
 # confirmations, etc.) must go above this block; everything else may go below.
+# shellcheck disable=SC2296  # ${(%):-%n} is zsh prompt-expansion syntax
 if [[ -r "${XDG_CACHE_HOME:-$HOME/.cache}/p10k-instant-prompt-${(%):-%n}.zsh" ]]; then
   source "${XDG_CACHE_HOME:-$HOME/.cache}/p10k-instant-prompt-${(%):-%n}.zsh"
 fi
@@ -33,6 +34,7 @@ ZSH_THEME="powerlevel10k/powerlevel10k"
 # shellcheck disable=SC2034
 ZSH_THEME_RANDOM_CANDIDATES=()
 
+# shellcheck disable=SC2034  # read by zsh-autosuggestions
 ZSH_AUTOSUGGEST_STRATEGY=(history completion)
 
 # Case-sensitive completion.
@@ -53,11 +55,14 @@ zstyle ':omz:*' aliases no
 COMPLETION_WAITING_DOTS="true"
 
 # shellcheck disable=SC2034
-plugins=(gnu-utils docker colored-man-pages gh aws docker history-substring-search H-S-MW nvm zsh-autosuggestions)
-
+plugins=(gnu-utils docker colored-man-pages gh aws docker  nvm zsh-autosuggestions )
+#  history-search-multi-word
 zstyle ":history-search-multi-word" page-size "8"
 
 source "$ZSH/oh-my-zsh.sh"
+
+source <(fzf --height 40% --layout reverse --border --zsh)
+
 
 unsetopt share_history
 
@@ -65,16 +70,18 @@ unsetopt share_history
 # Set the homebrew paths.
 export PATH="${HOME}/.local/bin:/opt/homebrew/bin:/opt/homebrew/sbin:$PATH"
 
-# emacs — use emacsclient when daemon is running, fall back to emacs -nw
-export EDITOR="emacsclient -t -a 'emacs -nw'"
-export VISUAL="emacsclient -t -a 'emacs -nw'"
+# emacs — reuse the running Emacs server (instant). If no server is running,
+# `-a ""` starts a daemon once, so later invocations are instant too. The old
+# `-a "emacs -nw"` fallback instead paid a full cold start every single time.
+export EDITOR="emacsclient -t -a ''"
+export VISUAL="emacsclient -t -a ''"
 alias emacs="emacs -nw"
-alias e="emacsclient -t -a 'emacs -nw'"
+alias e="emacsclient -t -a ''"
 alias ec="emacsclient -t"
 alias emacs-daemon="emacs --daemon"
 
 # ls
-alias ls="ls --color=auto -F"
+alias ls="ls --color=auto"
 alias l="ls -lah"
 
 # nvm
@@ -142,3 +149,7 @@ export PATH="$BUN_INSTALL/bin:$PATH"
 
 # To customize prompt, run `p10k configure` or edit ~/.p10k.zsh.
 [[ ! -f ~/.p10k.zsh ]] || source ~/.p10k.zsh
+
+### BEGIN FILAMENT completions
+[ -f "/Users/tedroden/.config/filament/completions/filament.zsh" ] && . "/Users/tedroden/.config/filament/completions/filament.zsh"
+### END FILAMENT completions
