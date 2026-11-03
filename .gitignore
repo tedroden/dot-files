@@ -3,3 +3,4 @@
 # ~/.gitignore globally ignores .claude; re-include the stowed copy here
 !claude/.claude
 !claude/.claude/**
+*.elc
