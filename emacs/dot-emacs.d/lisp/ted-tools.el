@@ -9,6 +9,7 @@
 
 (use-package projectile
   :ensure t
+  :demand t  ; :bind-keymap would otherwise defer this and projectile-mode
   :bind-keymap
   ("C-c p" . projectile-command-map)
   :config
@@ -20,16 +21,16 @@
   :config
   (counsel-projectile-mode)
   :bind
-  (("C-c k" . 'counsel-projectile-rg)
-   ("M-p" . 'counsel-projectile-find-file)
-   ("C-c 4 f" . 'projectile-find-file-other-window)
-   ("C-c C-f" . 'counsel-projectile-find-file)))
+  (("C-c k" . counsel-projectile-rg)
+   ("M-p" . counsel-projectile-find-file)
+   ("C-c 4 f" . projectile-find-file-other-window)
+   ("C-c C-f" . counsel-projectile-find-file)))
 
 ;;; Search and file navigation
 
 (use-package ivy
   :bind
-  (("C-o" . 'swiper))
+  (("C-o" . swiper))
   :custom
   (ivy-use-virtual-buffers t)
   (ivy-initial-inputs-alist nil)
@@ -40,14 +41,14 @@
   :config
   (setq counsel-find-file-ignore-regexp "\\(?:\\`[#.]\\)\\|\\(?:[#~]\\'\\)")
   :bind
-  (("C-x b" . 'ivy-switch-buffer)
-   ("C-x C-b" . 'ivy-switch-buffer)
-   ("M-x" . 'counsel-M-x)
-   ("C-x C-f" . 'counsel-find-file)
-   ("C-x d" . 'counsel-dired)
-   ("C-h f" . 'counsel-describe-function)
-   ("C-h v" . 'counsel-describe-variable)
-   ("M-y" . 'counsel-yank-pop)))
+  (("C-x b" . ivy-switch-buffer)
+   ("C-x C-b" . ivy-switch-buffer)
+   ("M-x" . counsel-M-x)
+   ("C-x C-f" . counsel-find-file)
+   ("C-x d" . counsel-dired)
+   ("C-h f" . counsel-describe-function)
+   ("C-h v" . counsel-describe-variable)
+   ("M-y" . counsel-yank-pop)))
 
 (use-package ivy-rich
   :ensure t
@@ -65,6 +66,27 @@
 (use-package magit-todos
   :after magit
   :config (magit-todos-mode 1))
+
+;; Give commit buffers from a command-line `git commit' a sane, consistent
+;; exit: C-c C-c commits, C-c C-k aborts. `with-editor' also remaps
+;; `server-edit' (C-x #) and `kill-buffer' (C-x k) onto those, so whichever
+;; key you reach for does the right thing.
+;;
+;; `git-commit' deliberately cannot be autoloaded (see its docstring) and
+;; loading it eagerly pulls all of Magit into startup, so load it on demand
+;; the first time a commit message is opened. Costs nothing until you commit.
+(defun ted/git-commit-lazy-setup ()
+  "Enable `git-commit-mode' in Git commit message buffers."
+  (when (and buffer-file-name
+             (string-match-p
+              "/\\(?:COMMIT_EDITMSG\\|MERGE_MSG\\|TAG_EDITMSG\\)\\'"
+              buffer-file-name))
+    (require 'git-commit)
+    ;; If Magit was already loaded, `global-git-commit-mode' handles setup.
+    (unless (bound-and-true-p git-commit-mode)
+      (git-commit-setup))))
+
+(add-hook 'find-file-hook #'ted/git-commit-lazy-setup)
 
 (use-package diff-hl
   :ensure t
@@ -90,8 +112,8 @@
 
 (use-package avy
   :bind
-  ("C-/" . 'avy-goto-char-2)
-  ("M-j" . 'avy-goto-char-timer))
+  ("C-/" . avy-goto-char-2)
+  ("M-j" . avy-goto-char-timer))
 
 (use-package expand-region
   :bind ("C-=" . er/expand-region))
@@ -131,6 +153,7 @@
 
 (use-package ibuffer-projectile
   :ensure t
+  :after ibuffer
   :custom
   (ibuffer-projectile-prefix "")
   :config

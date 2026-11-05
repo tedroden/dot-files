@@ -22,8 +22,12 @@
 (setq-default typescript-ts-mode-indent-offset 4)
 (column-number-mode t)
 
-;; Start the Emacs server so emacsclient can connect
-(server-start)
+;; Start the Emacs server so emacsclient can connect. Guarded so a second
+;; Emacs (e.g. a `git commit` fallback) doesn't fight the existing server
+;; over the socket.
+(require 'server)
+(unless (server-running-p)
+  (server-start))
 
 ;; Startup settings
 (setq initial-major-mode 'fundamental-mode)
