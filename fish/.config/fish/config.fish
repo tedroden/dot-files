@@ -14,7 +14,7 @@ if status is-interactive
 
     # Emacs aliases
     alias emacs="emacs -nw"
-    alias e="emacsclient -t -a 'emacs -nw'"
+    alias e="emacs -nw"
     alias ec="emacsclient -t"
     alias emacs-daemon="emacs --daemon"
 
