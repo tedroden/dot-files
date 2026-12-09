@@ -1,9 +1,12 @@
 # PATH — this file is the source of truth. --path modifies $PATH directly
 # instead of persisting to the fish_user_paths universal variable.
-fish_add_path --path $HOME/.local/bin
-fish_add_path --path /opt/homebrew/bin /opt/homebrew/sbin
-fish_add_path --path $HOME/code/filament/devscripts/cli/bin
-fish_add_path --path $HOME/.cargo/bin
+# One call keeps the listed order (first = highest priority); --move
+# reorders entries already inherited from a parent shell or tmux.
+fish_add_path --path --move \
+    $HOME/.local/bin \
+    /opt/homebrew/bin /opt/homebrew/sbin \
+    $HOME/code/filament/devscripts/cli/bin \
+    $HOME/.cargo/bin
 
 if status is-interactive
 
