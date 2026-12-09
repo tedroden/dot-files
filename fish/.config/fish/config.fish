@@ -1,12 +1,11 @@
-if status is-interactive
+# PATH — this file is the source of truth. --path modifies $PATH directly
+# instead of persisting to the fish_user_paths universal variable.
+fish_add_path --path $HOME/.local/bin
+fish_add_path --path /opt/homebrew/bin /opt/homebrew/sbin
+fish_add_path --path $HOME/code/filament/devscripts/cli/bin
+fish_add_path --path $HOME/.cargo/bin
 
-    # PATH
-    fish_add_path /opt/homebrew/bin /opt/homebrew/sbin
-    fish_add_path $HOME/.local/bin
-    fish_add_path $HOME/code/mem
-    fish_add_path $HOME/code/filament/devscripts/cli/bin
-    fish_add_path $HOME/.cargo/bin
-    #    fish_add_path $HOME/code/fancyhands/google-cloud-sdk/bin
+if status is-interactive
 
     # Editor — terminal emacs directly (avoids hangs with emacsclient)
     set -gx EDITOR "emacs -nw"
