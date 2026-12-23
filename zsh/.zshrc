@@ -9,8 +9,6 @@ if [[ -r "${XDG_CACHE_HOME:-$HOME/.cache}/p10k-instant-prompt-${(%):-%n}.zsh" ]]
   source "${XDG_CACHE_HOME:-$HOME/.cache}/p10k-instant-prompt-${(%):-%n}.zsh"
 fi
 
-
-
 # This uses oh-my-zsh, mostly for the built in completions and themes.
 #
 # Goals:
@@ -62,7 +60,6 @@ zstyle ":history-search-multi-word" page-size "8"
 source "$ZSH/oh-my-zsh.sh"
 
 source <(fzf --height 40% --layout reverse --border --zsh)
-
 
 unsetopt share_history
 
@@ -121,7 +118,6 @@ alias tmfh='tmux_project ~/code/fancyhands/fh'
 alias tfil='tmux_project ~/code/filament'
 alias tcode='tmux_project ~/code'
 
-
 # docker aliases
 alias dps='docker ps --format "table {{.ID}}\t{{.Image}}\t{{.Status}}\t{{.Names}}"'
 alias dc='docker compose'
@@ -138,7 +134,6 @@ set -o physical
 ### BEGIN FILAMENT init.sh
 export PATH="/Users/tedroden/code/filament/devscripts/cli/bin:$PATH"
 ### END FILAMENT init.sh
-
 
 # bun completions
 [ -s "/Users/tedroden/.bun/_bun" ] && source "/Users/tedroden/.bun/_bun"
