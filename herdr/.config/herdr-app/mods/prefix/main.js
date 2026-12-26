@@ -1,4 +1,4 @@
-// tmux-style prefix, imported from ~/.config/rex/init.lua.
+// tmux-style prefix, imported from ~/.config/rex/init.lua, plus [ for copy mode.
 // keys.json opens this on ctrl-h; the next key runs a command and closes it.
 // Any other key (or Escape) cancels.
 
@@ -33,6 +33,7 @@ export default class Prefix extends View {
     }
     if (key === "p") return ["tab.prev", {}];
     if (key === "n") return ["tab.next", {}];
+    if (key === "[") return ["mod.open", { name: "copy-mode" }];
     if (key === "-") return ["pane.split", { direction: "down", pane: this.pane }];
     return null;
   }
@@ -52,6 +53,6 @@ export default class Prefix extends View {
       })
       .size_full().items_center().justify_center().bg(t.popover)
       .text_size(12).text_color(t.muted)
-      .child("^H   p/n tab   A new tab   N new space   - | split");
+      .child("^H   p/n tab   A new tab   N new space   - | split   [ copy");
   }
 }

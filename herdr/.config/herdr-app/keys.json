@@ -60,10 +60,11 @@
     "ctrl-9": "space.select:9",
     "cmd-k": "mod.open:my-picker",
     "ctrl-cmd-]": "space.next",
-    "ctrl-cmd-[": "space.prev"
+    "ctrl-cmd-[": "space.prev",
+    "ctrl-cmd-d": "pane.split:right"
   },
   "terminal": {
-    "cmd-f": "terminal.send_key:alt-f",
+    "cmd-f": "terminal.search",
     "cmd-a": "terminal.send_key:alt-a",
     "cmd-c": "terminal.copy",
     "cmd-v": "terminal.paste",
@@ -74,7 +75,6 @@
     "cmd-left": "send:\u0001",
     "cmd-right": "send:\u0005",
     "cmd-backspace": "terminal.send_key:ctrl-w",
-    "ctrl-h": "mod.open:prefix",
     "cmd-b": "terminal.send_key:alt-b",
     "cmd-d": "terminal.send_key:alt-d",
     "cmd-e": "terminal.send_key:alt-e",
@@ -99,6 +99,16 @@
     "cmd-.": "terminal.send_key:alt-.",
     "cmd-/": "terminal.send_key:alt-/",
     "cmd-shift-c": "terminal.send_key:alt-c",
-    "cmd-shift-v": "terminal.send_key:alt-v"
+    "cmd-shift-v": "terminal.send_key:alt-v",
+    "ctrl-h": "mod.open:prefix"
+  },
+  "mod:copy-mode": {
+    "cmd-w": "copy-mode.copy",
+    "cmd-c": "copy-mode.copy",
+    "cmd-f": "copy-mode.word_right",
+    "cmd-b": "copy-mode.word_left",
+    "cmd-v": "copy-mode.page_up",
+    "cmd-shift-,": "copy-mode.top",
+    "cmd-shift-.": "copy-mode.bottom"
   }
 }
