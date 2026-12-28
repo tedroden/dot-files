@@ -17,3 +17,5 @@ node_modules
 .claude
 synapse.logs
 .worktrees
+
+**/.claude/settings.local.json
