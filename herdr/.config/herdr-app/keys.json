@@ -64,7 +64,8 @@
     "ctrl-cmd-d": "pane.split:right"
   },
   "terminal": {
-    "cmd-f": "terminal.search",
+    "cmd-f": "terminal.send_key:alt-f",
+    "cmd-shift-f": "terminal.search",
     "cmd-a": "terminal.send_key:alt-a",
     "cmd-c": "terminal.copy",
     "cmd-v": "terminal.paste",
