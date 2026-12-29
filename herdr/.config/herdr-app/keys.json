@@ -70,7 +70,11 @@
     "cmd-shift-left": "pane.go:left",
     "cmd-shift-right": "pane.go:right",
     "cmd-shift-up": "pane.go:up",
-    "cmd-shift-down": "pane.go:down"
+    "cmd-shift-down": "pane.go:down",
+    "ctrl-cmd-h": "pane.go:left",
+    "ctrl-cmd-j": "pane.go:down",
+    "ctrl-cmd-k": "pane.go:up",
+    "ctrl-cmd-l": "pane.go:right"
   },
   "terminal": {
     "cmd-f": "terminal.send_key:alt-f",
