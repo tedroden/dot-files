@@ -62,6 +62,11 @@
     "ctrl-cmd-]": "space.next",
     "ctrl-cmd-[": "space.prev",
     "ctrl-cmd-d": "pane.split:right",
+    "ctrl-cmd-\\": "pane.split:right",
+    "ctrl-cmd--": "pane.split:down",
+    "ctrl-cmd-t": "tab.new",
+    "ctrl-cmd-n": "space.new",
+    "ctrl-cmd-c": "mod.open:copy-mode",
     "cmd-shift-left": "pane.go:left",
     "cmd-shift-right": "pane.go:right",
     "cmd-shift-up": "pane.go:up",
@@ -104,8 +109,7 @@
     "cmd-.": "terminal.send_key:alt-.",
     "cmd-/": "terminal.send_key:alt-/",
     "cmd-shift-c": "terminal.send_key:alt-c",
-    "cmd-shift-v": "terminal.send_key:alt-v",
-    "ctrl-h": "mod.open:prefix"
+    "cmd-shift-v": "terminal.send_key:alt-v"
   },
   "mod:copy-mode": {
     "cmd-w": "copy-mode.copy",
